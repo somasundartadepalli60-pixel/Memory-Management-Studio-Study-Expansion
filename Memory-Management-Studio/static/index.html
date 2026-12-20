@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemLab — Memory Management Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="chip">M</span><span>MemLab<small>Memory Management Studio</small></span></a>
+  <nav aria-label="Simulation modes">
+    <button class="nav active" data-mode="allocation">Memory allocation</button>
+    <button class="nav" data-mode="paging">Virtual memory</button>
+    <button class="nav" data-mode="gc">Garbage collection</button>
+    <button class="nav" data-mode="history">Experiment history</button>
+  <a href="/study">Study workbench</a></nav>
+  <div class="sidebar-end"><span class="dot"></span> Local simulation engine<br><small>Python · SQLite · Offline</small></div>
+</aside>
+<main>
+  <header><div><p class="eyebrow">SIMULATION WORKSPACE</p><h1 id="heading">Memory allocation</h1><p id="description">Explore placement policies, compaction and external fragmentation.</p></div><span class="pill">Local environment</span></header>
+  <div id="status" role="status" aria-live="polite">Ready to run.</div>
+  <section id="workspace">
+    <div class="layout">
+      <section class="panel controls">
+        <h2>Configuration</h2>
+        <form id="config"><div id="fields"></div><div class="actions"><button class="primary" type="submit">Run simulation</button><button type="button" id="compare">Compare policies</button><button type="button" id="preset">Load example</button></div></form>
+      </section>
+      <section class="results">
+        <div id="metrics" class="metrics"></div>
+        <section class="panel visualization">
+          <div class="panelhead"><div><h2 id="visualTitle">Memory layout</h2><p id="stepAction">Run an experiment to inspect its state.</p></div><span id="stepLabel" class="pill">No run</span></div>
+          <canvas id="memory" width="900" height="180" role="img" aria-label="Memory block or physical frame visualization"></canvas>
+          <div id="legend" class="legend"></div>
+          <div class="transport"><button id="prev" disabled aria-label="Previous step">←</button><button id="play" disabled>Play</button><button id="next" disabled aria-label="Next step">→</button><input id="step" aria-label="Simulation step" type="range" min="1" max="1" value="1" disabled></div>
+          <div id="details" class="detail"></div>
+        </section>
+        <section class="panel"><h2>Performance over time</h2><canvas id="chart" width="900" height="230" role="img" aria-label="Memory utilization or cumulative page hit and fault chart"></canvas></section>
+        <section class="panel" id="comparison" hidden><h2>Policy comparison</h2><div class="tablewrap"><table id="compareTable"></table></div></section>
+        <section class="panel"><div class="panelhead"><h2>Event trace</h2><div class="export"><button id="json" disabled>JSON</button><button id="csv" disabled>CSV</button></div></div><div class="tablewrap"><table id="events"></table></div></section>
+      </section>
+    </div>
+  </section>
+  <section id="history" class="panel" hidden><div class="panelhead"><h2>Saved experiments</h2><button id="refresh">Refresh</button></div><div id="historyList"></div></section>
+</main>
+</body>
+</html>
